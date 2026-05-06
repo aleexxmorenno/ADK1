@@ -27,18 +27,4 @@ The core innovation of this project is the implementation of a **`LoopAgent`**. 
 * **Core Logic:** Python
 * **Models:** Integration with advanced LLMs for reasoning and self-criticism.
 
-## 🚀 Workflow Visualization
-
-```mermaid
-graph LR
-    A[Initial Idea] --> B[initial_post_generator]
-    B --> C{PostRefinementLoop}
-    subgraph Quality Iteration
-    C --> D[post_reviewer]
-    D --> E[post_refiner]
-    E --> C
-    end
-    C --> F[Final LinkedIn Post]
-
----
 
