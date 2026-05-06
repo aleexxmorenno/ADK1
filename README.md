@@ -1,15 +1,44 @@
-# ADK1
+# looping agent
+---
+# 🔄 LoopAgent: LinkedIn Post Generation Pipeline
+
+This repository features an advanced implementation of **Agentic AI** using the **ADK (Agent Development Kit)**. The system utilizes a hierarchical architecture to autonomously generate, critique, and improve technical content through iterative refinement.
+
+## 🏗️ System Architecture
+
+The workflow is orchestrated by a `SequentialAgent` divided into two primary phases:
+
+### 1. Initial Content Generation
+The **`initial_post_generator`** agent acts as the creative writer, transforming a technical prompt or raw idea into a structured draft optimized for LinkedIn's format.
+
+### 2. Post-Refinement Loop (`PostRefinementLoop`)
+The core innovation of this project is the implementation of a **`LoopAgent`**. Instead of a single-pass generation, it coordinates two specialized sub-agents in a continuous improvement cycle:
+
+* **`post_reviewer` (The Critic):** Analyzes the draft to detect weak points, tone inconsistencies, or lack of depth, providing structured feedback.
+* **`post_refiner` (The Editor):** Consumes the reviewer's feedback and rewrites specific sections to elevate the overall quality.
+
+> **Loop Configuration:** The system supports up to **10 iterations** of review-and-refinement, ensuring the final output meets high-quality standards before exiting the pipeline.
+
 ---
 
-## 🤖 Multi-Agent Systems & Agentic Design Patterns (ADK)
-Implementación de flujos de trabajo avanzados utilizando el **ADK (Agent Development Kit)** para crear agentes autónomos especializados, capaces de colaborar en tareas complejas de forma secuencial y paralela.
+## 🛠️ Technical Stack
+* **Framework:** Google ADK (Agent Development Kit)
+* **Design Patterns:** Sequential & Loop Architectures
+* **Core Logic:** Python
+* **Models:** Integration with advanced LLMs for reasoning and self-criticism.
 
-### 🧩 Agentic Architectures & Multi-Agent Loops
+## 🚀 Workflow Visualization
 
-* **Sequential & Parallel Agents:** Desarrollo de flujos de trabajo donde los agentes operan en cadena o de forma simultánea para optimizar tiempos de respuesta y precisión en la ejecución de tareas.
-* **Multi-Agent Coordination:** Diseño de sistemas de múltiples agentes que colaboran dinámicamente mediante **bucles de retroalimentación (Loops)** y gestión de estados para resolver problemas complejos.
-* **Tool-Enabled Agents:** Integración de capacidades externas mediante **Tool Agents**, permitiendo que los modelos interactúen con APIs y herramientas de software de manera autónoma.
-* **Specialized Workflow Patterns:** Implementación de arquitecturas de creación de contenido, razonamiento lógico y agentes paralelos para una orquestación eficiente de LLMs.
+```mermaid
+graph LR
+    A[Initial Idea] --> B[initial_post_generator]
+    B --> C{PostRefinementLoop}
+    subgraph Quality Iteration
+    C --> D[post_reviewer]
+    D --> E[post_refiner]
+    E --> C
+    end
+    C --> F[Final LinkedIn Post]
 
 ---
-+1
+
